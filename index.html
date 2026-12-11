@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jen's Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;700&family=Kaushan+Script&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <!-- LOGO: swap images/logo-mark.svg to change the header logo -->
+  <span class="logoslot" id="logoSlot"><img src="images/logo.png" alt="Jen’s Cafe logo"></span>
+  <span class="brand" onclick="nav('home')">Jen's Cafe</span>
+  <nav id="nav" aria-label="Main">
+    <button data-t="home" onclick="nav('home')">Home</button><button data-t="about" onclick="nav('about')">About</button><button data-t="menu" onclick="nav('menu')">Menu</button><button data-t="event" onclick="nav('event')">Event</button><button data-t="visit" onclick="nav('visit')">Visit</button><button data-t="contact" onclick="nav('contact')">Contact</button><button data-t="blog" onclick="nav('blog')">Blog</button>
+  </nav>
+  <div class="hr">
+    <button class="cartbtn" id="cartBtn" aria-label="Cart" onclick="go('cart')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg><b id="cnt">0</b></button>
+    <span id="who"></span>
+    <button class="tx" id="loginBtn" onclick="setMode('login');go('login')">Login</button>
+    <button class="tx" id="signBtn" onclick="setMode('signup');go('login')">Sign up</button>
+    <button class="tx" id="outBtn" onclick="logout()" hidden>Log out</button>
+  </div>
+</header>
+<section class="view" id="v-home">
+  <div class="landing">
+    <img class="scene" src="images/hero.img.jpeg" alt="">
+    <div class="shade"></div>
+    <div class="in">
+      <p class="welcome">Welcome To Jen's Cafe</p>
+      <h1>Enjoy Your Happy<br>Moment With Us</h1>
+      <p class="tagline">Every cup tells a story!!</p>
+      <div class="hbtns">
+        <button class="hb" onclick="go('menu')">View Menu <span aria-hidden="true">→</span></button>
+        <button class="hb" onclick="nav('visit')">Find us <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="info">
+    <section class="blk" id="about"><div class="wrap">
+      <h2>About</h2>
+      <h3 class="ct">Brewing Happiness Since 2020</h3>
+      <p>What started as a dream to create the perfect neighborhood café has grown into a beloved community gathering space. We believe great coffee is more than just a beverage—it's an experience that brings people together.</p>
+      <p>From our carefully selected single-origin beans to our house-made syrups and freshly baked pastries, we're committed to quality in everything we serve.</p>
+      <div class="feat">
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z"/><path d="M16 9h2a2 2 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg></span><p style="margin:0"><b>Quality First</b><span>We source only the finest beans from sustainable farms around the world</span></p></div>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></span><p style="margin:0"><b>Made with Love</b><span>Every cup and pastry is crafted with passion and attention to detail</span></p></div>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2A5 5 0 0 1 21 19"/></svg></span><p style="margin:0"><b>Community Hub</b><span>A welcoming space for friends, families, and remote workers alike</span></p></div>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c0-4 3-8 8-8s8 4 8 8"/><path d="M4 15h16"/><path d="M8 15l1.5-6M12 15V7M16 15l-1.5-6"/></svg></span><p style="margin:0"><b>Freshly Baked Daily</b><span>Pastries and bakes come out of the oven every morning</span></p></div>
+      </div>
+    </div></section>
+    <section class="blk" id="event"><div class="wrap">
+      <h2>Event</h2>
+      <h3 class="ct">Invitation Card</h3>
+      <img class="invite" src="images/invitation card.jpeg" alt="Invitation card for Events at Jen's Cafe: Live Music Night, Coffee Workshop and Christmas Celebration" loading="lazy">
+      <ol class="evlist">
+        <li><img src="images/event-music.jpeg" alt="" loading="lazy"><div><h4>1. Live Music Night 🎵</h4><p class="when">Every Saturday</p><p class="time">7:00 PM – 9:00 PM</p><p>Acoustic music, relaxing coffee and a beautiful evening.</p></div></li>
+        <li><img src="images/event-workshop.jpeg" alt="" loading="lazy"><div><h4>2. Coffee Making Workshop ☕</h4><p class="when">Every Sunday</p><p class="time">4:00 PM – 6:00 PM</p><p>Learn coffee brewing techniques and latte art.</p></div></li>
+        <li><img src="images/event-celebration.jpeg" alt="" loading="lazy"><div><h4>3. Special Celebrations 🎉</h4><p class="when">Selected special days</p><p class="time">6:00 PM – 9:00 PM</p><p>Celebrate birthdays, festivals and special moments with us.</p></div></li>
+      </ol>
+    </div></section>
+    <section class="blk visit" id="visit"><div class="wrap">
+      <h2>Visit Us</h2>
+      <h3 class="ct">Come Say Hello</h3>
+      <p>Located in the heart of downtown, we're easy to find and even easier to love. Stop by for your morning brew or an afternoon pick-me-up.</p>
+      <div class="vgrid">
+        <div class="vcard" id="location"><span class="vic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11.500A7 7 0 0 0 5 9.500C5 15 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><h4>Location</h4><p>123 Coffee Street<br>Downtown District<br>Coimbatore, 10001</p></div>
+        <div class="vcard" id="hours"><span class="vic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h4>Hours</h4><p>Monday – Friday: 7:00 AM – 8:00 PM<br>Saturday – Sunday: 8:00 AM – 9:00 PM</p></div>
+        <div class="vcard" id="contact"><span class="vic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.500v3a2 2 0 0 1-2.200 2A19 19 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.400 10.900a16 16 0 0 0 6.700 6.700l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7A2 2 0 0 1 21 16.500Z"/></svg></span><h4>Contact</h4><p>Phone: <a href="tel:+919876543210">9876543210</a><br>Email: <a href="mailto:hello@jencafe.com">hello@jencafe.com</a></p></div>
+      </div>
+    </div></section>
+    <section class="blk" id="blog"><div class="wrap">
+      <p class="eyebrow">From the counter</p><h2>Blog</h2>
+      <div class="bgrid" id="blogGrid"></div>
+    </div></section>
+  </div>
+</section>
+
+<main>
+
+<section class="view" id="v-login">
+  <div class="login">
+    <div class="art"><div class="logoslot"><img src="images/logo.png" alt="" aria-hidden="true"></div><h1>Welcome to Jen's Cafe</h1><p>Pick your drinks and bites, pay online, and we'll have it ready at the counter.</p></div>
+    <form class="fm" id="authForm" novalidate>
+      <h2 id="authTitle">Log in</h2>
+      <div id="nameWrap" hidden><label for="nm">Your name</label><input id="nm" autocomplete="name"></div>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div><label for="pw">Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn" id="authBtn" type="submit">Log in</button>
+      <div style="font-size:.9rem"><span id="authSwap">New here?</span> <button class="link" type="button" id="authToggle">Create an account</button></div>
+      <div class="note">Demo site: accounts live only in this browser tab. Nothing is sent anywhere.</div>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-menu">
+<div class="hero">
+  <div class="glass">
+    <h1>Crafted with Care</h1>
+    <p>From locally roasted beans to freshly baked pastries, every item is made with love and attention to detail.</p>
+  </div>
+</div>
+  <h2 class="sec">Popular Menu</h2>
+  <div class="mgrid" id="featured"></div>
+  <p class="vfm"><button class="btn ghost" onclick="document.getElementById('fullmenu').scrollIntoView({behavior:'smooth'})">View Full Menu →</button></p>
+  <h2 class="sec" id="fullmenu">Full Menu</h2>
+  <p class="msub">Browse our complete selection of handcrafted beverages and fresh food</p>
+  <div class="chips mchips" id="chips"></div>
+  <div class="mgrid" id="grid"></div>
+</section>
+
+<section class="view" id="v-article">
+  <button class="link" onclick="nav('blog')">← Back to Blog</button>
+  <article id="art"></article>
+</section>
+
+<section class="view" id="v-cart">
+  <h2 id="cartTitle" style="margin-bottom:14px">Your cart</h2> 
+    <p id="cartSub" class="cartsub"></p> 
+  <div class="two">
+    <div class="card" id="cartList"></div>
+    <div class="card sum" id="cartSum"></div>
+  </div>
+</section>
+
+<section class="view" id="v-pay">
+  <h2 style="margin-bottom:14px">Payment</h2>
+  <div class="two">
+    <form class="card" id="payForm" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-m="card">Card</button>
+        <button type="button" class="tab" data-m="upi">UPI</button>
+        <button type="button" class="tab" data-m="cash">Pay at counter</button>
+      </div>
+      <div class="pane on" id="p-card">
+        <div><label for="cn">Name on card</label><input id="cn" autocomplete="cc-name"></div>
+        <div><label for="cnum">Card number</label><input id="cnum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+        <div class="half"><div><label for="cexp">Expiry (MM/YY)</label><input id="cexp" inputmode="numeric" placeholder="08/29" maxlength="5"></div>
+        <div><label for="ccvv">CVV</label><input id="ccvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div>
+      </div>
+      <div class="pane" id="p-upi">
+        <div><label for="upi">UPI ID</label><input id="upi" placeholder="name@bank"></div>
+        <div class="note">You'd get a request in your UPI app to approve.</div>
+      </div>
+      <div class="pane" id="p-cash"><div class="note">Pay with cash or card when you collect your order. We'll hold it for 30 minutes.</div></div>
+      <div class="err" id="payErr" role="alert" style="margin-top:8px"></div>
+      <div class="note" style="margin:8px 0 14px">Demo checkout: no real payment is taken and card details are never stored or sent. Don't enter real card numbers.</div>
+      <button class="btn" id="payBtn" type="submit" style="width:100%"></button>
+    </form>
+    <div class="card sum" id="paySum"></div>
+  </div>
+</section>
+
+<section class="view" id="v-done">
+  <div class="card ok">
+    <div class="tick">✓</div>
+    <h2>Order confirmed</h2>
+    <p style="color:var(--muted);margin:6px 0">Thanks, <span id="dName"></span>. Your order <b id="dId"></b> is being prepared.</p>
+    <div class="rcpt sum" id="dRcpt"></div>
+    <div class="prog" id="prog"><span class="d">Received</span><span>Brewing</span><span>Ready to collect</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <p style="margin-top:18px"><button class="btn" onclick="go('menu')">Order something else</button></p>
+  </div>
+</section>
+
+</main>
+<div class="stickybar" id="sbar"><span id="sinfo"></span><button class="btn" style="background:var(--gold);color:#3b2412" onclick="go('cart')">View cart</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
